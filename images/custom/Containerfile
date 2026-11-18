@@ -46,6 +46,10 @@ RUN useradd -u 1000 -g 0 -d /home/frappe -ms /bin/bash frappe \
     jq \
     # For MIME type detection
     media-types \
+    # Nimbus Sans (metric match for Helvetica/Arial) so server-made PDFs use the same
+    # letter widths as the browser print view. Both PDF engines read system fonts.
+    fontconfig \
+    fonts-urw-base35 \
     && . /etc/os-release \
     && if [ "$VERSION_CODENAME" = "trixie" ]; then \
         apt-get install --no-install-recommends -y tzdata-legacy; \
