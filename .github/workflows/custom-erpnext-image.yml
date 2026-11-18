@@ -15,8 +15,9 @@ name: Custom / Build ERPNext Etsy Image
 
 on:
   schedule:
-    # Every day at 06:30 UTC
-    - cron: "30 6 * * *"
+    # Once a week: Friday evening in Toronto (Saturday 00:00 UTC = Fri 7 pm EST / 8 pm EDT).
+    # Was daily until 2026-11-18; weekly keeps this fork light. Use "Run workflow" for an urgent build.
+    - cron: "0 0 * * 6"
 
   workflow_dispatch:
     inputs:
