@@ -175,6 +175,16 @@ RUN chmod g=u /home/frappe/frappe-bench && \
   cp -r /home/frappe/frappe-bench/sites/assets /home/frappe/frappe-bench/assets && \
   rm -rf /home/frappe/frappe-bench/sites/assets
 
+# Chrome PDF engine: when `chromium_path` is not set in common_site_config.json, Frappe looks for
+# <bench>/chromium/chrome-linux/headless_shell and otherwise downloads its own build at the first
+# PDF request, which fails ("Chromium took too long to start"). Link the Chromium installed above
+# to that path so the engine works with no site configuration.
+RUN if [ -x /usr/lib/chromium/chromium-headless-shell ]; then \
+    mkdir -p /home/frappe/frappe-bench/chromium/chrome-linux && \
+    ln -s /usr/lib/chromium/chromium-headless-shell /home/frappe/frappe-bench/chromium/chrome-linux/headless_shell && \
+    chmod -R g=u /home/frappe/frappe-bench/chromium; \
+  fi
+
 VOLUME [ \
   "/home/frappe/frappe-bench/sites", \
   "/home/frappe/frappe-bench/logs" \
